@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct MyMacNeverSleeps: App {
     @AppStorage(AppLanguage.STORAGE_KEY) private var language = AppLanguage.system
+    @AppStorage("appAppearance") private var appearance = AppAppearance.system
     @StateObject private var session = Session()
     @StateObject private var updates = Updates()
 
@@ -30,6 +31,9 @@ struct MyMacNeverSleeps: App {
                 .environment(\.locale, language.locale)
         }
         .menuBarExtraStyle(.window)
+        .onChange(of: appearance, initial: true) {
+            NSApp.appearance = appearance.appearance
+        }
         .onChange(of: session.error) { _, error in
             guard let error else {
                 return
@@ -46,7 +50,7 @@ struct MyMacNeverSleeps: App {
         }
 
         Settings {
-            Preferences(session: session, updates: updates, language: $language)
+            Preferences(session: session, updates: updates, language: $language, appearance: $appearance)
                 .environment(\.locale, language.locale)
         }
     }

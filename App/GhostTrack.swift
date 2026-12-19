@@ -5,7 +5,8 @@ struct GhostTrack: View, Animatable {
     static let TRAVEL: Double = 118
 
     var progress: Double
-    var isPressed = false
+    var isPressed: Bool
+    let isPaused: Bool
     var animatableData: Double {
         get { progress }
         set { progress = newValue }
@@ -51,10 +52,10 @@ struct GhostTrack: View, Animatable {
             .minimumScaleFactor(0.55)
             .frame(width: 92)
 
-            TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { context in
-                let time = reduceMotion ? 1.0 : context.date.timeIntervalSinceReferenceDate
-                let float = reduceMotion ? 0 : sin(time * 2.4) * wake
-                let lift = 6 * wake + 3 * float + 9 * leap
+            TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion || isPaused)) { context in
+                let time = reduceMotion || isPaused ? 1.0 : context.date.timeIntervalSinceReferenceDate
+                let float = reduceMotion || isPaused ? 0 : sin(time * 2.4) * wake
+                let lift = (isPaused ? 0 : 6 * wake) + 3 * float + 9 * leap
 
                 ZStack {
                     Ellipse()
@@ -63,7 +64,7 @@ struct GhostTrack: View, Animatable {
                         .blur(radius: 3)
                         .offset(y: 41)
 
-                    Ghost(wake: wake, time: time)
+                    Ghost(wake: wake, time: time, isPaused: isPaused)
                         .scaleEffect(isPressed && !reduceMotion ? 0.9 : 0.94)
                         .compositingGroup()
                         .shadow(color: .cyan.opacity(wake * 0.85), radius: 7)

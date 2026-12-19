@@ -4,6 +4,7 @@ struct Preferences: View {
     @ObservedObject var session: Session
     @ObservedObject var updates: Updates
     @Binding var language: AppLanguage
+    @Binding var appearance: AppAppearance
 
     var body: some View {
         Form {
@@ -13,6 +14,13 @@ struct Preferences: View {
                 }
             }
             .pickerStyle(.menu)
+
+            Picker("Appearance", selection: $appearance) {
+                Text("System").tag(AppAppearance.system)
+                Text("Dark").tag(AppAppearance.dark)
+                Text("Light").tag(AppAppearance.light)
+            }
+            .pickerStyle(.segmented)
 
             Picker("Power source", selection: $session.source) {
                 ForEach(Source.allCases, id: \.self) { source in
@@ -68,6 +76,6 @@ struct Preferences: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 16)
         }
-        .frame(width: 424, height: updates.isConfigured ? 444 : 340)
+        .frame(width: 424, height: updates.isConfigured ? 488 : 384)
     }
 }

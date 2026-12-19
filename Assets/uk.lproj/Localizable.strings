@@ -4,12 +4,12 @@
 "OFF" = "ВИМК";
 "ON" = "УВІМК";
 "Your Mac can sleep" = "Mac може перейти в режим сну";
-"Turn on to keep it awake with the lid closed." = "Увімкніть, щоб Mac працював із закритою кришкою.";
+"Your Mac may sleep when you close the lid." = "Коли ви закриєте кришку, Mac може перейти в режим сну.";
 "Keeping your Mac awake" = "Mac залишається активним";
 "You can close the lid and keep tasks running." = "Можна закрити кришку. Завдання продовжать виконуватися.";
 "Paused" = "Призупинено";
-"Plug in your Mac to resume." = "Щоб продовжити, під’єднайте Mac до живлення.";
-"Unplug your Mac to resume." = "Щоб продовжити, від’єднайте Mac від живлення.";
+"Connect the power adapter to resume." = "Щоб продовжити, під’єднайте адаптер живлення.";
+"Switch to battery power to resume." = "Щоб продовжити, перейдіть на живлення від акумулятора.";
 "Battery limit reached (%lld%%)" = "Досягнуто порога заряду (%lld%%)";
 "Charge your Mac, then turn the switch back on." = "Зарядіть Mac і знову ввімкніть перемикач.";
 "Sleep status unknown" = "Стан режиму сну невідомий";
@@ -45,3 +45,7 @@
 "Your Mac may sleep after the app restarts." = "Після перезапуску програми Mac може перейти в режим сну.";
 "End Session and Update" = "Завершити сеанс і оновити";
 "Quit" = "Завершити";
+"Appearance" = "Вигляд";
+"System" = "Системний";
+"Dark" = "Темний";
+"Light" = "Світлий";

@@ -4,12 +4,12 @@
 "OFF" = "オフ";
 "ON" = "オン";
 "Your Mac can sleep" = "Macはスリープできます";
-"Turn on to keep it awake with the lid closed." = "オンにすると、ふたを閉じてもMacはスリープしません。";
+"Your Mac may sleep when you close the lid." = "ふたを閉じるとMacがスリープすることがあります。";
 "Keeping your Mac awake" = "Macのスリープを防止中";
 "You can close the lid and keep tasks running." = "ふたを閉じても処理は続きます。";
 "Paused" = "一時停止中";
-"Plug in your Mac to resume." = "再開するにはMacを電源に接続してください。";
-"Unplug your Mac to resume." = "再開するにはMacを電源から外してください。";
+"Connect the power adapter to resume." = "再開するには電源アダプタを接続してください。";
+"Switch to battery power to resume." = "再開するにはバッテリー駆動に切り替えてください。";
 "Battery limit reached (%lld%%)" = "バッテリー残量が%lld%%に達しました";
 "Charge your Mac, then turn the switch back on." = "Macを充電してから、もう一度オンにしてください。";
 "Sleep status unknown" = "スリープ状態が不明です";
@@ -45,3 +45,7 @@
 "Your Mac may sleep after the app restarts." = "アプリの再起動後、Macがスリープすることがあります。";
 "End Session and Update" = "セッションを終了してアップデート";
 "Quit" = "終了";
+"Appearance" = "外観";
+"System" = "システム";
+"Dark" = "ダーク";
+"Light" = "ライト";

@@ -22,11 +22,13 @@ Click or drag the ghost switch in the main window or click the menu bar ghost to
 
 On supported MacBooks, the built-in trackpad gives a short pulse when a click or tap changes the switch. During a drag, you feel one pulse the first time the switch passes halfway, even if you drag it back.
 
-- In Settings, choose battery, power adapter or both. Switching to an excluded power source pauses the session. Switching back resumes it.
+- In Settings, choose battery, power adapter or both. Switching to an excluded power source pauses the session. The switch stays on and the ghost rests with its eyes closed. Switching back resumes the session.
 - On battery, the switch turns off at 20% by default. You can change this limit in Settings. After a low-battery stop, turn the switch on manually when ready.
 - Turn the switch off or quit the app to restore normal sleep. Removing the app alone leaves the system service installed.
 
 **Keep your Mac ventilated. Turn the switch off before putting it in a bag.**
+
+In Settings, choose System, Dark or Light for the main window, menu bar panel and Settings. The app remembers your choice. System follows macOS by default.
 
 ## Updates
 

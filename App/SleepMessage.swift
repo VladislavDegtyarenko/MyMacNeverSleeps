@@ -3,6 +3,14 @@ import SwiftUI
 enum SleepStatus: Equatable {
     case off, active, paused(Source), lowBattery(Int), unknown
 
+    var isPaused: Bool {
+        if case .paused = self {
+            return true
+        }
+
+        return false
+    }
+
     var title: LocalizedStringKey {
         switch self {
         case .off: "Your Mac can sleep"
@@ -20,12 +28,12 @@ struct SleepMessage: View {
     private var message: (icon: String, color: Color, detail: LocalizedStringKey) {
         switch status {
         case .off:
-            ("moon.zzz.fill", .indigo, "Turn on to keep it awake with the lid closed.")
+            ("moon.zzz.fill", .indigo, "Your Mac may sleep when you close the lid.")
         case .active:
             ("checkmark.circle.fill", .green, "You can close the lid and keep tasks running.")
         case .paused(let source):
             ("pause.circle.fill", .orange, source == .ac
-                ? "Plug in your Mac to resume." : "Unplug your Mac to resume.")
+                ? "Connect the power adapter to resume." : "Switch to battery power to resume.")
         case .lowBattery:
             ("battery.25percent", .orange, "Charge your Mac, then turn the switch back on.")
         case .unknown:
@@ -46,7 +54,9 @@ struct SleepMessage: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
         }
-        .frame(width: 312, height: 54)
+        .frame(width: 312)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(minHeight: 54)
         .accessibilityElement(children: .combine)
     }
 }

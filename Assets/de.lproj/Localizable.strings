@@ -4,12 +4,12 @@
 "OFF" = "AUS";
 "ON" = "EIN";
 "Your Mac can sleep" = "Ruhezustand möglich";
-"Turn on to keep it awake with the lid closed." = "Einschalten, damit dein Mac auch zugeklappt wach bleibt.";
+"Your Mac may sleep when you close the lid." = "Beim Zuklappen kann dein Mac in den Ruhezustand wechseln.";
 "Keeping your Mac awake" = "Dein Mac bleibt wach";
 "You can close the lid and keep tasks running." = "Du kannst den Deckel schließen. Deine Aufgaben laufen weiter.";
 "Paused" = "Pausiert";
-"Plug in your Mac to resume." = "Schließe das Netzteil an, um fortzufahren.";
-"Unplug your Mac to resume." = "Trenne das Netzteil, um fortzufahren.";
+"Connect the power adapter to resume." = "Schließe das Netzteil an, um fortzufahren.";
+"Switch to battery power to resume." = "Wechsle zum Batteriebetrieb, um fortzufahren.";
 "Battery limit reached (%lld%%)" = "Batteriegrenze erreicht (%lld %%)";
 "Charge your Mac, then turn the switch back on." = "Lade deinen Mac und schalte die Funktion wieder ein.";
 "Sleep status unknown" = "Ruhezustand unbekannt";
@@ -45,3 +45,7 @@
 "Your Mac may sleep after the app restarts." = "Nach dem Neustart der App kann dein Mac in den Ruhezustand wechseln.";
 "End Session and Update" = "Sitzung beenden und aktualisieren";
 "Quit" = "Beenden";
+"Appearance" = "Erscheinungsbild";
+"System" = "System";
+"Dark" = "Dunkel";
+"Light" = "Hell";

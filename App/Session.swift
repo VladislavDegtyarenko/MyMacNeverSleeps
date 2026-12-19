@@ -106,13 +106,12 @@ final class Session: ObservableObject {
             stop()
             error = AppLanguage.localized("Could not read the power source or battery charge.")
         case .low:
-            stop()
-            status = .lowBattery(threshold)
+            finish(with: .lowBattery(threshold))
         case .paused:
             if releaseSleep() {
                 status = .paused(source)
             } else {
-                stop()
+                finish(with: .unknown)
             }
         case .active:
             activate()
@@ -170,6 +169,11 @@ final class Session: ObservableObject {
     }
 
     @objc func stop() {
+        finish(with: .off)
+    }
+
+    /** Keep the status unknown if the service could not confirm restoration. */
+    private func finish(with reason: SleepStatus) {
         isOn = false
         timer?.invalidate()
         timer = nil
@@ -178,7 +182,7 @@ final class Session: ObservableObject {
             self.activity = nil
         }
 
-        status = releaseSleep() ? .off : .unknown
+        status = releaseSleep() ? reason : .unknown
     }
 
     @objc private func willSleep() {

@@ -4,12 +4,12 @@
 "OFF" = "NON";
 "ON" = "OUI";
 "Your Mac can sleep" = "Le Mac peut se mettre en veille";
-"Turn on to keep it awake with the lid closed." = "Activez le bouton pour garder le Mac éveillé même fermé.";
+"Your Mac may sleep when you close the lid." = "Le Mac peut se mettre en veille si vous fermez le capot.";
 "Keeping your Mac awake" = "Le Mac reste éveillé";
 "You can close the lid and keep tasks running." = "Vous pouvez fermer le capot. Les tâches continueront de s’exécuter.";
 "Paused" = "En pause";
-"Plug in your Mac to resume." = "Branchez le Mac pour reprendre.";
-"Unplug your Mac to resume." = "Débranchez le Mac pour reprendre.";
+"Connect the power adapter to resume." = "Branchez l’adaptateur secteur pour reprendre.";
+"Switch to battery power to resume." = "Passez sur batterie pour reprendre.";
 "Battery limit reached (%lld%%)" = "Seuil de batterie atteint (%lld %%)";
 "Charge your Mac, then turn the switch back on." = "Rechargez le Mac, puis réactivez le bouton.";
 "Sleep status unknown" = "État de veille inconnu";
@@ -45,3 +45,7 @@
 "Your Mac may sleep after the app restarts." = "Le Mac pourra se mettre en veille après le redémarrage de l’app.";
 "End Session and Update" = "Terminer et mettre à jour";
 "Quit" = "Quitter";
+"Appearance" = "Apparence";
+"System" = "Système";
+"Dark" = "Sombre";
+"Light" = "Clair";
