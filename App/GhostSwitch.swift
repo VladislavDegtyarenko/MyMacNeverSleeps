@@ -2,8 +2,10 @@ import AppKit
 import SwiftUI
 
 struct GhostSwitch: ToggleStyle {
+    let isPaused: Bool
+
     func makeBody(configuration: Configuration) -> some View {
-        GhostSwitchControl(isOn: configuration.$isOn)
+        GhostSwitchControl(isOn: configuration.$isOn, isPaused: isPaused)
             .accessibilityRepresentation {
                 Toggle(isOn: configuration.$isOn) { configuration.label }
                     .toggleStyle(.switch)
@@ -13,6 +15,7 @@ struct GhostSwitch: ToggleStyle {
 
 private struct GhostSwitchControl: View {
     @Binding var isOn: Bool
+    let isPaused: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.isEnabled) private var isEnabled
     @GestureState private var drag: Drag?
@@ -37,7 +40,7 @@ private struct GhostSwitchControl: View {
         Button {
             isOn.toggle()
         } label: {
-            GhostTrack(progress: progress ?? (isOn ? 1 : 0), isPressed: currentDrag != nil)
+            GhostTrack(progress: progress ?? (isOn ? 1 : 0), isPressed: currentDrag != nil, isPaused: isPaused)
                 .animation(settle, value: isOn)
                 .animation(settle, value: currentDrag != nil)
                 .contentShape(Capsule())

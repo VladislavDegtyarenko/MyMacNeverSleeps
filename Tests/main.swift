@@ -1,4 +1,13 @@
-import Foundation
+import AppKit
+
+assert(AppAppearance.system.appearance == nil)
+assert(AppAppearance.dark.appearance?.name == .darkAqua)
+assert(AppAppearance.light.appearance?.name == .aqua)
+assert(SleepStatus.paused(.ac).isPaused)
+assert(SleepStatus.paused(.battery).isPaused)
+for status in [SleepStatus.active, .off, .lowBattery(20), .unknown] {
+    assert(!status.isPaused)
+}
 
 for source in Source.allCases {
     for threshold in [1, 20, 45, 99] {

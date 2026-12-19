@@ -4,12 +4,12 @@
 "OFF" = "DESL.";
 "ON" = "LIG.";
 "Your Mac can sleep" = "O Mac pode entrar em repouso";
-"Turn on to keep it awake with the lid closed." = "Ative para manter o Mac funcionando com a tampa fechada.";
+"Your Mac may sleep when you close the lid." = "O Mac pode entrar em repouso ao fechar a tampa.";
 "Keeping your Mac awake" = "O Mac continua ativo";
 "You can close the lid and keep tasks running." = "Você pode fechar a tampa. As tarefas continuarão em execução.";
 "Paused" = "Em pausa";
-"Plug in your Mac to resume." = "Conecte o Mac à tomada para retomar.";
-"Unplug your Mac to resume." = "Desconecte o Mac da tomada para retomar.";
+"Connect the power adapter to resume." = "Conecte o adaptador de energia para retomar.";
+"Switch to battery power to resume." = "Use a bateria para retomar.";
 "Battery limit reached (%lld%%)" = "Limite da bateria atingido (%lld%%)";
 "Charge your Mac, then turn the switch back on." = "Carregue o Mac e ative a função novamente.";
 "Sleep status unknown" = "Estado de repouso desconhecido";
@@ -45,3 +45,7 @@
 "Your Mac may sleep after the app restarts." = "O Mac pode entrar em repouso após a reinicialização do app.";
 "End Session and Update" = "Encerrar sessão e atualizar";
 "Quit" = "Encerrar";
+"Appearance" = "Aparência";
+"System" = "Sistema";
+"Dark" = "Escura";
+"Light" = "Clara";

@@ -4,12 +4,12 @@
 "OFF" = "OFF";
 "ON" = "ON";
 "Your Mac can sleep" = "Your Mac can sleep";
-"Turn on to keep it awake with the lid closed." = "Turn on to keep it awake with the lid closed.";
+"Your Mac may sleep when you close the lid." = "Your Mac may sleep when you close the lid.";
 "Keeping your Mac awake" = "Keeping your Mac awake";
 "You can close the lid and keep tasks running." = "You can close the lid and keep tasks running.";
 "Paused" = "Paused";
-"Plug in your Mac to resume." = "Plug in your Mac to resume.";
-"Unplug your Mac to resume." = "Unplug your Mac to resume.";
+"Connect the power adapter to resume." = "Connect the power adapter to resume.";
+"Switch to battery power to resume." = "Switch to battery power to resume.";
 "Battery limit reached (%lld%%)" = "Battery limit reached (%lld%%)";
 "Charge your Mac, then turn the switch back on." = "Charge your Mac, then turn the switch back on.";
 "Sleep status unknown" = "Sleep status unknown";
@@ -45,3 +45,7 @@
 "Your Mac may sleep after the app restarts." = "Your Mac may sleep after the app restarts.";
 "End Session and Update" = "End Session and Update";
 "Quit" = "Quit";
+"Appearance" = "Appearance";
+"System" = "System";
+"Dark" = "Dark";
+"Light" = "Light";

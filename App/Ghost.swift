@@ -3,6 +3,7 @@ import SwiftUI
 struct Ghost: View {
     let wake: Double
     let time: Double
+    let isPaused: Bool
 
     private let INK = Color(red: 0.13, green: 0.08, blue: 0.26)
     private let BLUSH = Color(red: 1, green: 0.58, blue: 0.78)
@@ -10,7 +11,7 @@ struct Ghost: View {
     var body: some View {
         let breath = sin(time * 1.8) * (1 - wake)
         let blink = pow(max(0, cos(time * 1.45)), 160)
-        let openness = wake * (1 - blink)
+        let openness = isPaused ? 0 : wake * (1 - blink)
 
         ZStack {
             Sheet(wave: sin(time * 3) * wake)
@@ -59,14 +60,21 @@ struct Ghost: View {
                 .offset(x: 15 * direction, y: -1 - 8 * wake)
             }
 
-            UnevenRoundedRectangle(topLeadingRadius: 2, bottomLeadingRadius: 7,
-                                   bottomTrailingRadius: 7, topTrailingRadius: 2)
-                .fill(INK)
-                .frame(width: 14, height: 11)
-                .overlay(Ellipse().fill(.pink.gradient).frame(width: 10, height: 6).offset(y: 2))
-                .scaleEffect(wake)
-                .opacity(wake)
-                .offset(y: 3)
+            if isPaused {
+                Capsule()
+                    .fill(INK)
+                    .frame(width: 10, height: 3)
+                    .offset(y: 5)
+            } else {
+                UnevenRoundedRectangle(topLeadingRadius: 2, bottomLeadingRadius: 7,
+                                       bottomTrailingRadius: 7, topTrailingRadius: 2)
+                    .fill(INK)
+                    .frame(width: 14, height: 11)
+                    .overlay(Ellipse().fill(.pink.gradient).frame(width: 10, height: 6).offset(y: 2))
+                    .scaleEffect(wake)
+                    .opacity(wake)
+                    .offset(y: 3)
+            }
         }
         .frame(width: 90, height: 84)
         .scaleEffect(x: 1 - breath * 0.018, y: 1 + breath * 0.042, anchor: .bottom)

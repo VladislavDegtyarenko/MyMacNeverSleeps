@@ -4,12 +4,12 @@
 "OFF" = "关";
 "ON" = "开";
 "Your Mac can sleep" = "Mac 可以进入睡眠";
-"Turn on to keep it awake with the lid closed." = "打开开关，合上屏幕后 Mac 也能继续运行。";
+"Your Mac may sleep when you close the lid." = "合上屏幕后，Mac 可能会进入睡眠状态。";
 "Keeping your Mac awake" = "Mac 正保持唤醒";
 "You can close the lid and keep tasks running." = "可以合上屏幕，任务会继续运行。";
 "Paused" = "已暂停";
-"Plug in your Mac to resume." = "请接通 Mac 电源以恢复运行。";
-"Unplug your Mac to resume." = "请断开 Mac 电源以恢复运行。";
+"Connect the power adapter to resume." = "请连接电源适配器以恢复运行。";
+"Switch to battery power to resume." = "请切换到电池供电以恢复运行。";
 "Battery limit reached (%lld%%)" = "电量已降至设定值（%lld%%）";
 "Charge your Mac, then turn the switch back on." = "请为 Mac 充电，然后重新打开开关。";
 "Sleep status unknown" = "睡眠状态未知";
@@ -45,3 +45,7 @@
 "Your Mac may sleep after the app restarts." = "应用重新启动后，Mac 可能会进入睡眠。";
 "End Session and Update" = "结束会话并更新";
 "Quit" = "退出";
+"Appearance" = "外观";
+"System" = "系统";
+"Dark" = "深色";
+"Light" = "浅色";
