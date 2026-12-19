@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct GhostSwitch: ToggleStyle {
@@ -15,13 +16,17 @@ private struct GhostSwitchControl: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.isEnabled) private var isEnabled
     @GestureState private var drag: Drag?
+    @State private var pointerMonitor: Any?
+    @State private var pressedOnTrackpad = false
 
     private let DRAG_THRESHOLD: CGFloat = 4
+    private let MIDPOINT = 0.5
 
     private struct Drag {
         let startedOn: Bool
         var translation: CGFloat = 0
         var moved = false
+        var crossedMidpoint = false
     }
 
     var body: some View {
@@ -48,6 +53,21 @@ private struct GhostSwitchControl: View {
             }
             .allowsHitTesting(isEnabled)
         }
+        .onAppear {
+            // Read the sender from the original press. SwiftUI can deliver drag updates later.
+            pointerMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .leftMouseUp]) { event in
+                pressedOnTrackpad = TrackpadHaptics.canPlay(for: event, expecting: .leftMouseDown)
+                return event
+            }
+        }
+        .onDisappear {
+            if let pointerMonitor {
+                NSEvent.removeMonitor(pointerMonitor)
+            }
+
+            pointerMonitor = nil
+            pressedOnTrackpad = false
+        }
     }
 
     /** Follow the pointer during a drag and commit only on release. */
@@ -57,6 +77,15 @@ private struct GhostSwitchControl: View {
                 var next = state ?? Drag(startedOn: isOn)
                 next.translation = value.translation.width
                 next.moved = next.moved || moved(value.translation)
+                let position = progress(from: next.startedOn, translation: next.translation)
+                let crossedMidpoint = next.startedOn ? position < MIDPOINT : position > MIDPOINT
+                if next.startedOn == isOn, crossedMidpoint, !next.crossedMidpoint {
+                    next.crossedMidpoint = true
+                    if pressedOnTrackpad {
+                        NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
+                    }
+                }
+
                 state = next
             }
             .onEnded { value in
@@ -67,14 +96,28 @@ private struct GhostSwitchControl: View {
 
                 if drag?.moved == true || moved(value.translation) {
                     let end = progress(from: startedOn, translation: value.predictedEndTranslation.width)
-                    let next = end == 0.5 ? startedOn : end > 0.5
+                    let next = end == MIDPOINT ? startedOn : end > MIDPOINT
                     if next != isOn {
                         isOn = next
                     }
                 } else if Capsule().path(in: CGRect(origin: .zero, size: size)).contains(value.location) {
-                    isOn.toggle()
+                    commitClick(!startedOn)
                 }
             }
+    }
+
+    /** Play feedback if a click or tap changes the bound switch state. */
+    private func commitClick(_ next: Bool) {
+        guard next != isOn else {
+            return
+        }
+
+        let release = NSApp.currentEvent
+        let canPlay = TrackpadHaptics.canPlay(for: release, expecting: .leftMouseUp)
+        isOn = next
+        if canPlay, isOn == next, NSApp.currentEvent === release {
+            NSHapticFeedbackManager.defaultPerformer.perform(.generic, performanceTime: .now)
+        }
     }
 
     /** Distinguish a deliberate drag from minor pointer jitter. */
