@@ -59,10 +59,10 @@ struct Preferences: View {
                     }
                     .help("www.vd-developer.online")
 
-                    Link(destination: URL(string: "https://monobase.com.ua/77PRpdwKEegT3p")!) {
+                    Link(destination: URL(string: "https://www.vd-developer.online/support")!) {
                         Label("Support the developer", systemImage: "heart")
                     }
-                    .help("monobase.com.ua")
+                    .help("www.vd-developer.online/support")
                 }
                 .foregroundStyle(Color(nsColor: .linkColor))
 
