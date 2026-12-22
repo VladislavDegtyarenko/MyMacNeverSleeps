@@ -109,7 +109,7 @@ final class Session: ObservableObject {
             finish(with: .lowBattery(threshold))
         case .paused:
             if releaseSleep() {
-                status = .paused(source)
+                updateStatus(.paused(source))
             } else {
                 finish(with: .unknown)
             }
@@ -148,7 +148,14 @@ final class Session: ObservableObject {
             return
         }
 
-        status = .active
+        updateStatus(.active)
+    }
+
+    /** Keep repeated service confirmations from refreshing the interface. */
+    private func updateStatus(_ next: SleepStatus) {
+        if status != next {
+            status = next
+        }
     }
 
     /** Release the connection even if the service fails to acknowledge Off. */
@@ -182,7 +189,7 @@ final class Session: ObservableObject {
             self.activity = nil
         }
 
-        status = releaseSleep() ? reason : .unknown
+        updateStatus(releaseSleep() ? reason : .unknown)
     }
 
     @objc private func willSleep() {
