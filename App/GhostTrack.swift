@@ -57,22 +57,26 @@ struct GhostTrack: View, Animatable {
             }
     }
 
+    /** Fit the same localized label into both the resting and dragged switch. */
+    static func label(on: Bool) -> some View {
+        (on ? Text("ON") : Text("OFF"))
+            .foregroundStyle(on ? Color.white : Color(red: 0.19, green: 0.1, blue: 0.32))
+            .font(.system(size: 38, weight: .bold, design: .rounded))
+            .lineLimit(1)
+            .minimumScaleFactor(0.55)
+            .frame(width: 92)
+    }
+
     /** Draw the resting switch and animate it into place on release. */
     private func track(wake: Double, leap: Double) -> some View {
         ZStack {
             backdrop(wake: wake)
                 .shadow(color: .indigo.opacity(0.25), radius: 10, y: 8)
 
-            Group {
-                Text("OFF").foregroundStyle(Color(red: 0.19, green: 0.1, blue: 0.32))
-                    .opacity(max(0, 1 - wake * 3)).offset(x: 48 + wake * 16)
-                Text("ON").foregroundStyle(.white)
-                    .opacity(max(0, wake * 3 - 2)).offset(x: -48 - (1 - wake) * 16)
-            }
-            .font(.system(size: 38, weight: .bold, design: .rounded))
-            .lineLimit(1)
-            .minimumScaleFactor(0.55)
-            .frame(width: 92)
+            Self.label(on: false)
+                .opacity(max(0, 1 - wake * 3)).offset(x: 48 + wake * 16)
+            Self.label(on: true)
+                .opacity(max(0, wake * 3 - 2)).offset(x: -48 - (1 - wake) * 16)
         }
         .frame(width: 236, height: 108)
         .overlay {

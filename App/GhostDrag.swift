@@ -17,7 +17,7 @@ struct GhostDrag: NSViewRepresentable {
     }
 
     func updateNSView(_ view: NSView, context: Context) {
-        context.coordinator.move(progress, scheme: scheme)
+        context.coordinator.move(progress, scheme: scheme, locale: context.environment.locale)
     }
 
     @MainActor final class Layers {
@@ -27,6 +27,7 @@ struct GhostDrag: NSViewRepresentable {
         private let cheeks = CALayer(), smile = CALayer()
         private let open = CALayer(), closed = CALayer()
         private var scheme: ColorScheme?
+        private var locale: Locale?
 
         /** Build each Retina image once per appearance. */
         private func set(_ layer: CALayer, _ key: String, _ content: @autoclosure () -> some View) {
@@ -36,7 +37,8 @@ struct GhostDrag: NSViewRepresentable {
         }
 
         /** Use the same shapes and fonts as the resting switch. */
-        private func prepare(_ appearance: ColorScheme) {
+        private func prepare(_ appearance: ColorScheme, locale: Locale) {
+            self.locale = locale
             scheme = appearance
             root.sublayers = [base, tint, off, on, shadow, body]
             body.sublayers = [sheet, glow, cheeks, smile, closed, open]
@@ -44,9 +46,8 @@ struct GhostDrag: NSViewRepresentable {
             set(base, "base", track.backdrop(wake: 0).frame(width: 236, height: 108)
                 .shadow(color: .indigo.opacity(0.25), radius: 10, y: 8).padding(32))
             set(tint, "tint", track.backdrop(wake: 1).frame(width: 236, height: 108))
-            let font = Font.system(size: 38, weight: .bold, design: .rounded)
-            set(off, "off", Text("OFF").font(font).foregroundStyle(Color(red: 0.19, green: 0.1, blue: 0.32)))
-            set(on, "on", Text("ON").font(font).foregroundStyle(.white))
+            set(off, "off-\(locale.identifier)", GhostTrack.label(on: false).environment(\.locale, locale))
+            set(on, "on-\(locale.identifier)", GhostTrack.label(on: true).environment(\.locale, locale))
             set(shadow, "shadow", Ellipse().fill(.indigo.opacity(0.54))
                 .frame(width: 72, height: 8).blur(radius: 3).padding(10))
             let face = Ghost(wake: 1, time: 0, isPaused: false)
@@ -61,11 +62,13 @@ struct GhostDrag: NSViewRepresentable {
         }
 
         /** Keep travel continuous while selecting the nearest wave artwork. */
-        func move(_ wake: Double, scheme: ColorScheme) {
+        func move(_ wake: Double, scheme: ColorScheme, locale: Locale) {
             CATransaction.begin()
             CATransaction.setDisableActions(true)
             defer { CATransaction.commit() }
-            if self.scheme != scheme { prepare(scheme) }
+            if self.scheme != scheme || self.locale != locale {
+                prepare(scheme, locale: locale)
+            }
 
             let time = Date.timeIntervalSinceReferenceDate
             let leap = sin(wake * .pi)
